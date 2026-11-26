@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhamotharan Balakumar | B.E Civil Engineering Portfolio</title>
+  
+  <!-- SEO & Open Graph Meta -->
+  <meta name="description" content="Official Batman-themed portfolio of Dhamotharan Balakumar, B.E Civil Engineering student at Mount Zion College of Engineering, Pudukkottai. Features structural simulators, CAD blueprints, and encrypted project vault.">
+  <meta name="keywords" content="Dhamotharan Balakumar, Civil Engineering, Mount Zion College of Engineering, Pudukkottai, Structural Engineering, AutoCAD, Revit, Batman Theme, Portfolio">
+  <meta name="author" content="Dhamotharan Balakumar">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Favicon Bat Emblem SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f0ff'><path d='M12 2C9.5 5 7 5.5 2 5c1 4 3 8 10 14 7-6 9-10 10-14-5 .5-7.5 0-10-3z'/></svg>">
+</head>
+<body>
+
+  <!-- Custom Batman Crosshair Cursor Follower -->
+  <div class="custom-cursor"></div>
+  <div class="cursor-dot"></div>
+
+  <!-- Interactive Gotham Sky & Bat-Signal Canvas -->
+  <canvas id="bat-canvas"></canvas>
+  <div class="ambient-scanline"></div>
+
+  <!-- ==========================================
+       NAVIGATION BAR // BAT-TACTICAL HUD
+       ========================================== -->
+  <header class="bat-nav">
+    <a href="#hero" class="nav-brand">
+      <div class="brand-bat-emblem">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C9.5 5 7 5.5 2 5c1 4 3 8 10 14 7-6 9-10 10-14-5 .5-7.5 0-10-3z"/>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <span class="brand-name">DHAMOTHARAN B.</span>
+        <span class="brand-badge">// B.E CIVIL ENGINEERING</span>
+      </div>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Command Center</a></li>
+        <li><a href="#about" class="nav-link">Engineer Profile</a></li>
+        <li><a href="#tools" class="nav-link">Civil Simulators</a></li>
+        <li><a href="#projects" class="nav-link">Projects Vault</a></li>
+        <li><a href="#arsenal" class="nav-link">Civil Arsenal</a></li>
+        <li><a href="#contact" class="nav-link">The Signal</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-controls">
+      <button id="soundToggle" class="tactical-btn-sm" title="Toggle Bat-Computer Audio FX">
+        <span>🔊</span> SFX: ON
+      </button>
+      <button id="blueprintToggle" class="tactical-btn-sm" title="Switch to CAD Blueprint Grid Mode">
+        <span>📐</span> BLUEPRINT
+      </button>
+      <button class="nav-menu-toggle" aria-label="Toggle mobile navigation">☰</button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       PINNED TACTICAL CONTACT DOCK (ALWAYS VISIBLE WHILE SCROLLING)
+       ========================================== -->
+  <aside class="pinned-contact-dock" id="pinnedContactDock" aria-label="Quick Contact Dock">
+    <div class="dock-inner">
+      <div class="dock-title-badge">
+        <span class="pill-glow" style="width:6px; height:6px;"></span>
+        <span>CONTACT ME:</span>
+      </div>
+
+      <div class="dock-links-group">
+        <!-- Direct Phone Call -->
+        <a href="tel:8098675279" class="dock-btn" title="Click to call: 8098675279">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span>8098675279</span>
+        </a>
+
+        <!-- WhatsApp Quick Message -->
+        <a href="https://wa.me/918098675279?text=Hello%20Dhamotharan,%20contacting%20you%20from%20your%20Portfolio!" target="_blank" rel="noopener noreferrer" class="dock-btn" title="Open WhatsApp: 8098675279">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.214 8.214 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.63c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8 2.53 1.08 2.53.72 2.99.68.46-.05 1.47-.6 1.68-1.18.21-.59.21-1.09.15-1.19-.07-.1-.23-.16-.48-.28z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <!-- Instagram Profile Link -->
+        <a href="https://www.instagram.com/dhamu_xyz_/" target="_blank" rel="noopener noreferrer" class="dock-btn" title="Instagram: @dhamu_xyz_">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>@dhamu_xyz_</span>
+        </a>
+
+        <!-- Direct Email -->
+        <a href="mailto:Dhamotharanbalakumar2008@gmail.com" class="dock-btn dock-btn-email" title="Email: Dhamotharanbalakumar2008@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>Dhamotharanbalakumar2008@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ==========================================
+         HERO SECTION // COMMAND CENTER & CUTOUT STAGE
+         ========================================== -->
+    <section id="hero" class="hero-section section-wrapper">
+      <div class="hero-grid">
+        
+        <!-- Left Hero Content -->
+        <div class="hero-content">
+          <div class="hero-status-pill">
+            <span class="pill-glow"></span>
+            SYSTEM STATUS: ONLINE // GOTHAM CIVIL DEFENSE
+          </div>
+          
+          <div class="hero-title-prefix">DEPARTMENT OF B.E CIVIL ENGINEERING // 1ST YEAR</div>
+          <h1 class="hero-name">
+            DHAMOTHARAN <span>BALAKUMAR</span>
+          </h1>
+
+          <div class="hero-role">
+            <span>B.E CIVIL ENGINEERING</span>
+            <span class="hero-role-badge">MOUNT ZION COLLEGE</span>
+          </div>
+
+          <p class="hero-bio">
+            Channeling the tactical precision and unwavering endurance of the <strong>Dark Knight</strong> into modern structural mechanics, surveying, and megastructure infrastructure. Engineering resilient foundations from the bedrock of Pudukkottai to the skylines of tomorrow.
+          </p>
+
+          <!-- Telemetry HUD Bar -->
+          <div class="hero-telemetry">
+            <div class="telemetry-item">
+              <span class="telemetry-label">INSTITUTION</span>
+              <span class="telemetry-val">Mount Zion CoE</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">DEPARTMENT</span>
+              <span class="telemetry-val highlight">B.E Civil Engineering</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">COORDINATES</span>
+              <span class="telemetry-val">10.3833° N, 78.8001° E</span>
+            </div>
+          </div>
+
+          <!-- Hero Action CTAs -->
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn-bat-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+              </svg>
+              ACCESS PROJECTS VAULT
+            </a>
+            <a href="tel:8098675279" class="btn-bat-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              CALL: 8098675279
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: 3D Profile Stage (Standing Cutout Hero, No Box Look) -->
+        <div class="profile-stage-container">
+          <!-- Volumetric Bat-Signal Spotlight in Background -->
+          <div class="bat-spotlight"></div>
+
+          <!-- Rotating Holographic Blueprint HUD Rings -->
+          <div class="holo-ring holo-ring-outer"></div>
+          <div class="holo-ring holo-ring-inner"></div>
+
+          <!-- Floating Tactical HUD Callouts -->
+          <div class="hud-tag hud-tag-1">
+            <span style="color:#00f0ff;">◆</span> STRUCTURAL RIGIDITY: 99.8%
+          </div>
+          <div class="hud-tag hud-tag-2">
+            <span style="color:#00f0ff;">◆</span> SURVEY AZIMUTH: 042° NE
+          </div>
+          <div class="hud-tag hud-tag-3">
+            <span style="color:#00f0ff;">◆</span> SEISMIC COMPLIANCE: ZONE III
+          </div>
+
+          <!-- Standing Figure: Exact User-Provided Photo (Unedited) -->
+          <div class="standing-cutout-wrapper" id="cutoutWrapper">
+            <img 
+              id="heroCutoutImg"
+              src="dhamu_profile.jpg" 
+              alt="Dhamotharan Balakumar - Civil Engineer" 
+              class="standing-cutout-img"
+            />
+          </div>
+
+          <!-- 3D Gotham Plinth Pedestal -->
+          <div class="gotham-pedestal">
+            <span class="pedestal-label">ENGINEER PLINTH // DHAMOTHARAN B.</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT SECTION // ENGINEER PERSONA
+         ========================================== -->
+    <section id="about" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          FILE: DHAMU-CIVIL-DOSSIER
+        </div>
+        <h2 class="section-title">
+          THE ENGINEER BEHIND <span>THE BLUEPRINTS</span>
+        </h2>
+        <p class="section-subtitle">
+          From the foundational soil mechanics of Mount Zion College of Engineering to the architectural fortitude of Gotham City.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-narrative cad-bracket-card">
+          <p class="about-p">
+            I am <strong>Dhamotharan Balakumar</strong>, a first-year <strong>B.E Civil Engineering</strong> undergraduate at <strong>Mount Zion College of Engineering, Pudukkottai</strong>. I believe civil engineering is the ultimate synthesis of physics, art, and endurance—the silent discipline that safeguards humanity through storms, seismic stresses, and the passage of time.
+          </p>
+
+          <p class="about-p">
+            Inspired by Batman's relentless dedication, precision, and tactical problem-solving, I approach infrastructure engineering with an unyielding standard of excellence. Whether executing trigonometric leveling on rugged terrain, calculating bending moments in reinforced concrete cantilevers, or drafting 3D CAD schematics, I strive to design structures that withstand every load life can impose.
+          </p>
+
+          <div class="about-highlight-box">
+            "A city doesn't stand on dreams—it stands on reinforced concrete, calculated shear forces, and engineers who refuse to compromise."
+          </div>
+        </div>
+
+        <!-- Civil Credentials & Key Focus Areas -->
+        <div class="credentials-grid">
+          <div class="credential-item cad-bracket-card">
+            <svg class="cred-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <h4 class="cred-title">Structural Mechanics</h4>
+            <p class="cred-desc">Statics, stress-strain equilibrium, shear force & bending moment distributions across indeterminate trusses.</p>
+          </div>
+
+          <div class="credential-item cad-bracket-card">
+            <svg class="cred-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/>
+            </svg>
+            <h4 class="cred-title">Precision Surveying</h4>
+            <p class="cred-desc">Topographic mapping, leveling, contour plotting, azimuth calculation, and total station spatial triangulation.</p>
+          </div>
+
+          <div class="credential-item cad-bracket-card">
+            <svg class="cred-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+            </svg>
+            <h4 class="cred-title">CAD Drafting & BIM</h4>
+            <p class="cred-desc">AutoCAD 2D structural drafting, architectural floor plans, elevation sections, and digital modeling workflows.</p>
+          </div>
+
+          <div class="credential-item cad-bracket-card">
+            <svg class="cred-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+            <h4 class="cred-title">Concrete Tech</h4>
+            <p class="cred-desc">Mix proportioning (M20–M35), water-cement ratio optimization, hydration kinetics, and sustainable green aggregates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CIVIL SIMULATORS & INTERACTIVE TOOLKIT
+         ========================================== -->
+    <section id="tools" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          CIVIL ENGINEERING LAB // INTERACTIVE MODULES
+        </div>
+        <h2 class="section-title">
+          TACTICAL <span>STRUCTURAL SIMULATORS</span>
+        </h2>
+        <p class="section-subtitle">
+          Test real-time load mechanics and concrete batching calculations using interactive engineering algorithms.
+        </p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Interactive Beam Deflection Simulator -->
+        <div class="beam-simulator-card cad-bracket-card">
+          <div class="cat-header">
+            <div class="cat-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </div>
+            <h3 class="cat-title">Beam Shear & Bending Simulator</h3>
+          </div>
+
+          <div class="simulator-controls">
+            <div class="control-group">
+              <label class="control-label">Beam Span (L): <span id="spanVal">6 m</span></label>
+              <input type="range" id="beamSpan" class="tactical-range" min="3" max="15" step="0.5" value="6">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Point Load (P): <span id="loadVal">30 kN</span></label>
+              <input type="range" id="beamLoad" class="tactical-range" min="5" max="100" step="5" value="30">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Load Distance (a): <span id="posVal">3 m</span></label>
+              <input type="range" id="loadPos" class="tactical-range" min="0.5" max="15" step="0.5" value="3">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Beam Support Type</label>
+              <select id="beamType" class="form-select" style="padding:6px 10px; font-size:0.8rem;">
+                <option value="ssb">Simply Supported Beam</option>
+                <option value="cantilever">Cantilever Beam (Fixed Left)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="beam-canvas-wrapper">
+            <canvas id="beamCanvas"></canvas>
+          </div>
+
+          <div class="calc-results-box" style="margin-top:1.2rem;">
+            <div class="calc-res-item">
+              <span class="calc-res-label">MAX BENDING MOMENT (M_MAX)</span>
+              <span class="calc-res-val" id="calcMoment">45.00 kN·m</span>
+            </div>
+            <div class="calc-res-item">
+              <span class="calc-res-label">MAX SHEAR FORCE (V_MAX)</span>
+              <span class="calc-res-val" id="calcShear">15.00 kN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Concrete Mix Ratio Calculator -->
+        <div class="concrete-calc-card cad-bracket-card">
+          <div class="cat-header">
+            <div class="cat-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+            <h3 class="cat-title">IS-456 Concrete Mix Estimator</h3>
+          </div>
+
+          <p style="font-size:0.85rem; color:var(--bat-text-muted);">
+            Select concrete design grade and target wet volume to compute dry component weights and water requirements.
+          </p>
+
+          <div class="calc-selector">
+            <button class="grade-btn" data-grade="M15">M15 (1:2:4)</button>
+            <button class="grade-btn active" data-grade="M20">M20 (1:1.5:3)</button>
+            <button class="grade-btn" data-grade="M25">M25 (1:1:2)</button>
+            <button class="grade-btn" data-grade="M30">M30 (High-Strength)</button>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Target Wet Concrete Volume (m³)</label>
+            <input type="number" id="concreteVol" class="form-input" min="0.1" max="100" step="0.5" value="1.0">
+          </div>
+
+          <div class="calc-results-box">
+            <div class="calc-res-item">
+              <span class="calc-res-label">CEMENT REQUIRED</span>
+              <span class="calc-res-val" id="resBags">8 Bags (400 kg)</span>
+            </div>
+            <div class="calc-res-item">
+              <span class="calc-res-label">FINE AGGREGATE (SAND)</span>
+              <span class="calc-res-val" id="resSand">0.42 m³ (672 kg)</span>
+            </div>
+            <div class="calc-res-item">
+              <span class="calc-res-label">COARSE AGGREGATE</span>
+              <span class="calc-res-val" id="resAgg">0.84 m³ (1302 kg)</span>
+            </div>
+            <div class="calc-res-item">
+              <span class="calc-res-label">ESTIMATED WATER</span>
+              <span class="calc-res-val" id="resWater">192 Liters</span>
+            </div>
+            <div class="calc-res-item" style="grid-column: 1/-1;">
+              <span class="calc-res-label">CHARACTERISTIC STRENGTH</span>
+              <span class="calc-res-val" id="resStrength">20 N/mm² (28 Days)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PROJECTS VAULT // PASSWORD-PROTECTED PORTAL
+         ========================================== -->
+    <section id="projects" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          ENCRYPTED CIVIL ARCHIVE // LEVEL 4 CLEARANCE
+        </div>
+        <h2 class="section-title">
+          CIVIL ENGINEERING <span>PROJECTS VAULT</span>
+        </h2>
+        <p class="section-subtitle">
+          Repository of structural blueprints, contour surveys, and material research. Upload new entries into the live system using personal cryptographic clearance.
+        </p>
+      </div>
+
+      <div class="projects-action-bar">
+        <div class="project-filter-group">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="surveying">Surveying & GIS</button>
+          <button class="filter-btn" data-filter="structural">Structural Design</button>
+          <button class="filter-btn" data-filter="concrete">Concrete & Materials</button>
+          <button class="filter-btn" data-filter="cad">CAD & 3D BIM</button>
+        </div>
+
+        <button id="unlockVaultBtn" class="btn-vault-unlock">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+          </svg>
+          + UPLOAD PROJECT (PASSWORD REQUIRED)
+        </button>
+      </div>
+
+      <!-- Projects Grid Display -->
+      <div id="projectsGrid" class="projects-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SKILLS & CIVIL ARSENAL
+         ========================================== -->
+    <section id="arsenal" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          TECHNICAL CAPABILITIES & PROFICIENCY
+        </div>
+        <h2 class="section-title">
+          CIVIL ENGINEERING <span>ARSENAL</span>
+        </h2>
+        <p class="section-subtitle">
+          Core toolkits, drafting software, and laboratory testing methodologies.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <!-- CAD & Modeling -->
+        <div class="skill-category-card cad-bracket-card">
+          <div class="cat-header">
+            <div class="cat-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+              </svg>
+            </div>
+            <h3 class="cat-title">Digital Drafting & CAD</h3>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">AutoCAD 2D (Structural Drafting)</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 88%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Engineering Graphics & Projections</span>
+              <span class="skill-pct">92%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 92%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Revit BIM & 3D Modeling (Learning)</span>
+              <span class="skill-pct">70%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 70%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Field Surveying -->
+        <div class="skill-category-card cad-bracket-card">
+          <div class="cat-header">
+            <div class="cat-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/>
+              </svg>
+            </div>
+            <h3 class="cat-title">Field Surveying & Geomatics</h3>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Auto Level & Dumpy Leveling</span>
+              <span class="skill-pct">94%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 94%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Total Station & Azimuth Traversal</span>
+              <span class="skill-pct">82%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 82%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Chain & Compass Surveying</span>
+              <span class="skill-pct">95%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 95%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Material Testing & Construction -->
+        <div class="skill-category-card cad-bracket-card">
+          <div class="cat-header">
+            <div class="cat-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+            <h3 class="cat-title">Materials & Construction</h3>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Concrete Compressive Strength (CTM)</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Slump Cone Workability Testing</span>
+              <span class="skill-pct">95%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 95%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-info">
+              <span class="skill-name">Sieve Analysis & Fineness Modulus</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 88%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT & REDIRECTIONS // THE SIGNAL
+         ========================================== -->
+    <section id="contact" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <span class="section-tag-dot"></span>
+          ENCRYPTED COMMS // THE BAT-SIGNAL
+        </div>
+        <h2 class="section-title">
+          ACTIVATE <span>THE SIGNAL</span>
+        </h2>
+        <p class="section-subtitle">
+          Direct communication lines to Dhamotharan Balakumar. Reach out for civil engineering projects, collaborations, or inquiries.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Direct Contact Channels -->
+        <div class="contact-links-column">
+          <!-- Direct Phone Call & WhatsApp -->
+          <a href="tel:8098675279" class="contact-card-link cad-bracket-card">
+            <div class="contact-icon-circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <span class="contact-type">DIRECT PHONE COMM</span>
+              <span class="contact-value">+91 80986 75279</span>
+              <span class="contact-hint">Click to call immediately / Redirect</span>
+            </div>
+          </a>
+
+          <!-- WhatsApp Direct Link -->
+          <a href="https://wa.me/918098675279?text=Hello%20Dhamotharan,%20contacting%20you%20from%20your%20Civil%20Engineering%20Portfolio!" target="_blank" rel="noopener noreferrer" class="contact-card-link cad-bracket-card">
+            <div class="contact-icon-circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.214 8.214 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.63c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.71 4.3 3.8 2.53 1.08 2.53.72 2.99.68.46-.05 1.47-.6 1.68-1.18.21-.59.21-1.09.15-1.19-.07-.1-.23-.16-.48-.28z"/>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <span class="contact-type">WHATSAPP DISPATCH</span>
+              <span class="contact-value">Instant Message</span>
+              <span class="contact-hint">Open WhatsApp chat directly</span>
+            </div>
+          </a>
+
+          <!-- Instagram Direct Link -->
+          <a href="https://www.instagram.com/dhamu_xyz_/" target="_blank" rel="noopener noreferrer" class="contact-card-link cad-bracket-card">
+            <div class="contact-icon-circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <span class="contact-type">INSTAGRAM PROFILE</span>
+              <span class="contact-value">@dhamu_xyz_</span>
+              <span class="contact-hint">instagram.com/dhamu_xyz_</span>
+            </div>
+          </a>
+
+          <!-- Email Direct Link -->
+          <a href="mailto:Dhamotharanbalakumar2008@gmail.com" class="contact-card-link cad-bracket-card">
+            <div class="contact-icon-circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </div>
+            <div class="contact-details">
+              <span class="contact-type">ELECTRONIC MAIL</span>
+              <span class="contact-value" style="font-size:1rem; word-break:break-all;">Dhamotharanbalakumar2008@gmail.com</span>
+              <span class="contact-hint">Click to launch mail client</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- College Dossier & Map Coordinates -->
+        <div class="college-banner-card cad-bracket-card">
+          <div>
+            <div class="college-badge">ACADEMIC HEADQUARTERS</div>
+            <h3 class="college-name">Mount Zion College of Engineering</h3>
+            <p class="college-loc">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--bat-blue-electric);">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              Lena Vilakku, Pilivalam P.O, Pudukkottai, Tamil Nadu - 622507
+            </p>
+
+            <p style="font-size:0.92rem; color:var(--bat-text-muted); line-height:1.7; margin-bottom:1.5rem;">
+              Enrolled in the Department of B.E Civil Engineering (Batch 2026). Cultivating strong foundational mastery in structural analysis, fluid mechanics, survey geodesy, and modern BIM modeling under distinguished faculty guidance.
+            </p>
+          </div>
+
+          <div>
+            <div class="college-stats-row">
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--bat-text-dim);">SEMESTER</span>
+                <p style="font-family:var(--font-display); font-size:1.2rem; font-weight:700; color:var(--bat-blue-electric);">1st Year // B.E Civil Engineering</p>
+              </div>
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--bat-text-dim);">GEOGRAPHIC GRID</span>
+                <p style="font-family:var(--font-display); font-size:1.1rem; font-weight:700; color:var(--bat-text-bright);">10.3833° N, 78.8001° E</p>
+              </div>
+            </div>
+
+            <!-- Quick Direct Message Dispatcher -->
+            <form class="quick-message-form" onsubmit="event.preventDefault(); window.location.href='mailto:Dhamotharanbalakumar2008@gmail.com?subject=' + encodeURIComponent(document.getElementById('msgSubject').value) + '&body=' + encodeURIComponent(document.getElementById('msgBody').value);">
+              <div class="form-group" style="margin-bottom:0.6rem;">
+                <input type="text" id="msgSubject" class="form-input" placeholder="Transmission Subject..." required>
+              </div>
+              <div class="form-group" style="margin-bottom:0.8rem;">
+                <textarea id="msgBody" class="form-textarea" placeholder="Enter message for Engineer Dhamotharan..." rows="3" required></textarea>
+              </div>
+              <button type="submit" class="btn-bat-primary" style="width:100%; justify-content:center;">
+                TRANSMIT MESSAGE →
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       MODAL 1: VAULT ACCESS VERIFICATION (PASSWORD)
+       ========================================== -->
+  <div id="authModal" class="modal-overlay">
+    <div class="terminal-modal cad-bracket-card">
+      <div class="terminal-header">
+        <span class="terminal-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+          </svg>
+          BAT-TERMINAL // CRYPTOGRAPHIC AUTHENTICATION
+        </span>
+        <button class="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="terminal-body">
+        <p style="font-size:0.88rem; color:var(--bat-text-muted); margin-bottom:1.5rem; line-height:1.6;">
+          Vault access is restricted to verified engineer credentials. Enter your personal passkey to authenticate and unlock project uploads.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="vaultPassword">ENTER SECURITY PASSCODE</label>
+          <input 
+            type="password" 
+            id="vaultPassword" 
+            class="form-input" 
+            placeholder="Enter security key..." 
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <div id="authError" style="display:none; color:var(--bat-danger); font-family:var(--font-mono); font-size:0.8rem; margin-bottom:1rem;"></div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:1.5rem;">
+          <button type="button" class="btn-bat-secondary modal-close-btn" style="padding:10px 18px;">Cancel</button>
+          <button type="button" id="verifyPassBtn" class="btn-bat-primary" style="padding:10px 22px;">Authenticate Key →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: PROJECT UPLOAD FORM (AUTHENTICATED)
+       ========================================== -->
+  <div id="uploadModal" class="modal-overlay">
+    <div class="terminal-modal cad-bracket-card" style="max-width: 650px;">
+      <div class="terminal-header">
+        <span class="terminal-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+          </svg>
+          UPLOAD NEW CIVIL PROJECT // AUTHORIZED PORTAL
+        </span>
+        <button class="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="terminal-body">
+        <form id="newProjectForm">
+          <div class="form-group">
+            <label class="form-label" for="projTitle">Project Title</label>
+            <input type="text" id="projTitle" class="form-input" placeholder="e.g. Seismic Resistance Analysis of RCC Frame" required>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="projCategory">Discipline Category</label>
+              <select id="projCategory" class="form-select" required>
+                <option value="structural">Structural Mechanics</option>
+                <option value="surveying">Surveying & Geomatics</option>
+                <option value="concrete">Concrete & Materials Tech</option>
+                <option value="cad">CAD Drafting & BIM</option>
+                <option value="geotechnical">Soil & Geotechnical</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="projTags">Key Tech / Tags (comma separated)</label>
+              <input type="text" id="projTags" class="form-input" placeholder="AutoCAD, Total Station, Python">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="projDesc">Project Description & Engineering Takeaways</label>
+            <textarea id="projDesc" class="form-textarea" placeholder="Detail your methodology, mathematical calculations, apparatus used, or structural outcomes..." required></textarea>
+          </div>
+
+          <!-- Project Image Upload (File or URL) -->
+          <div class="form-group">
+            <label class="form-label">Project Image / CAD Drawing</label>
+            <input type="file" id="projImageFile" accept="image/*" style="display:none;">
+            <div id="fileUploadBox" class="file-upload-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--bat-blue-electric);">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+              <div id="fileUploadText" class="file-upload-text">
+                Click or Drop CAD blueprint / site photo here (Local File)
+              </div>
+            </div>
+            <div style="text-align:center; font-size:0.72rem; color:var(--bat-text-dim); margin:6px 0;">— OR SPECIFY ONLINE IMAGE URL —</div>
+            <input type="url" id="projImgUrl" class="form-input" placeholder="https://example.com/drawing.jpg">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="projLink">Project Document / External Link (Optional)</label>
+            <input type="text" id="projLink" class="form-input" placeholder="Drive link, PDF report, or GitHub repository">
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:1.5rem;">
+            <button type="button" class="btn-bat-secondary modal-close-btn" style="padding:10px 18px;">Cancel</button>
+            <button type="submit" class="btn-bat-primary" style="padding:10px 24px;">Publish To Vault →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FOOTER // BATMAN CIVIL DEFENSE
+       ========================================== -->
+  <footer class="bat-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="brand-bat-emblem" style="width:32px; height:32px;">
+          <svg viewBox="0 0 24 24" style="width:20px; height:20px;">
+            <path d="M12 2C9.5 5 7 5.5 2 5c1 4 3 8 10 14 7-6 9-10 10-14-5 .5-7.5 0-10-3z"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-weight:700; color:var(--bat-text-bright);">
+            DHAMOTHARAN BALAKUMAR
+          </div>
+          <div class="footer-text">
+            Mount Zion College of Engineering, Pudukkottai // Department of B.E Civil Engineering
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-quote">
+        "FORGED IN CONCRETE. FORTIFIED BY CALCULUS."
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core Javascript Bundle -->
+  <script src="app.js"></script>
+</body>
+</html>

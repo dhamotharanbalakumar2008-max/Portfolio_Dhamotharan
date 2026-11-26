@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgConc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020815" />
+      <stop offset="100%" stop-color="#061226" />
+    </linearGradient>
+    <filter id="glowConc">
+      <feGaussianBlur stdDeviation="3" result="b" />
+      <feComposite in="SourceGraphic" in2="b" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bgConc)" />
+
+  <!-- Header -->
+  <text x="50" y="55" font-family="'JetBrains Mono', monospace" font-size="12" fill="#00f0ff" letter-spacing="2">
+    MATERIALS SCIENCE // ECO-CONCRETE WITH FLY ASH &amp; GGBS
+  </text>
+  <text x="50" y="75" font-family="'JetBrains Mono', monospace" font-size="10" fill="#64748b">
+    IS 10262:2019 MIX DESIGN | 28-DAY COMPRESSIVE STRENGTH: 32.4 N/mm²
+  </text>
+
+  <!-- 3D Concrete Test Cube under Compression Machine -->
+  <!-- Top Platen -->
+  <rect x="220" y="120" width="220" height="24" fill="#1e293b" stroke="#00f0ff" stroke-width="2" />
+  <!-- Compressive Force Arrows -->
+  <g fill="#ef4444" stroke="#ef4444" stroke-width="2">
+    <line x1="280" y1="80" x2="280" y2="114" />
+    <polygon points="280,118 275,108 285,108" />
+    <line x1="330" y1="80" x2="330" y2="114" />
+    <polygon points="330,118 325,108 335,108" />
+    <line x1="380" y1="80" x2="380" y2="114" />
+    <polygon points="380,118 375,108 385,108" />
+  </g>
+  <text x="300" y="70" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="bold" fill="#ef4444">
+    LOAD P = 728 kN
+  </text>
+
+  <!-- Isometric 150mm Concrete Cube -->
+  <g transform="translate(100, 20)">
+    <!-- Top Face -->
+    <polygon points="230,124 330,124 280,160 180,160" fill="#1c2d4a" stroke="#00f0ff" stroke-width="2" />
+    <!-- Front Face -->
+    <polygon points="180,160 280,160 280,280 180,280" fill="#0f1f38" stroke="#00f0ff" stroke-width="2" />
+    <!-- Right Face -->
+    <polygon points="280,160 330,124 330,244 280,280" fill="#142642" stroke="#00f0ff" stroke-width="2" />
+    
+    <!-- Aggregate particles inside cube -->
+    <circle cx="210" cy="200" r="8" fill="#475569" stroke="rgba(0,240,255,0.4)" />
+    <circle cx="250" cy="220" r="12" fill="#334155" stroke="rgba(0,240,255,0.4)" />
+    <circle cx="230" cy="250" r="10" fill="#475569" stroke="rgba(0,240,255,0.4)" />
+    <circle cx="295" cy="190" r="7" fill="#334155" stroke="rgba(0,240,255,0.4)" />
+  </g>
+
+  <!-- Bottom Platen -->
+  <rect x="220" y="300" width="220" height="24" fill="#1e293b" stroke="#00f0ff" stroke-width="2" />
+
+  <!-- Strength Gain Graph on Right -->
+  <g transform="translate(480, 110)">
+    <!-- Axes -->
+    <line x1="40" y1="210" x2="260" y2="210" stroke="#64748b" stroke-width="1.5" />
+    <line x1="40" y1="40" x2="40" y2="210" stroke="#64748b" stroke-width="1.5" />
+    
+    <text x="50" y="35" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00f0ff">STRENGTH (N/mm²)</text>
+    <text x="210" y="225" font-family="'JetBrains Mono', monospace" font-size="9" fill="#64748b">AGE (DAYS)</text>
+
+    <!-- Curve for OPC (Standard) -->
+    <path d="M 40 210 Q 100 130 140 100 T 250 85" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4,4" />
+    <text x="170" y="75" font-family="'JetBrains Mono', monospace" font-size="9" fill="#64748b">Standard OPC</text>
+
+    <!-- Curve for GGBS + Fly Ash Composite (Higher Long-Term Strength) -->
+    <path d="M 40 210 Q 110 160 160 105 T 250 55" fill="none" stroke="#00f0ff" stroke-width="3" filter="url(#glowConc)" />
+    <text x="150" y="50" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold" fill="#00f0ff">Eco-Composite (32.4 N/mm²)</text>
+
+    <!-- Data points -->
+    <circle cx="40" cy="210" r="4" fill="#00f0ff" />
+    <circle cx="100" cy="145" r="4" fill="#00f0ff" />
+    <text x="95" y="165" font-family="'JetBrains Mono', monospace" font-size="8" fill="#8ba2c4">7D: 18.2</text>
+    <circle cx="170" cy="100" r="4" fill="#00f0ff" />
+    <text x="165" y="120" font-family="'JetBrains Mono', monospace" font-size="8" fill="#8ba2c4">14D: 26.5</text>
+    <circle cx="250" cy="55" r="5" fill="#10b981" />
+    <text x="220" y="45" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="bold" fill="#10b981">28D: 32.4</text>
+  </g>
+</svg>

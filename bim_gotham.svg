@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgBim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020815" />
+      <stop offset="100%" stop-color="#071736" />
+    </linearGradient>
+    <filter id="glowBim">
+      <feGaussianBlur stdDeviation="3" result="b" />
+      <feComposite in="SourceGraphic" in2="b" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bgBim)" />
+
+  <!-- Header -->
+  <text x="50" y="55" font-family="'JetBrains Mono', monospace" font-size="12" fill="#00f0ff" letter-spacing="2">
+    BIM &amp; 3D ARCHITECTURAL DRAFTING // GOTHAM TRANSIT TERMINAL
+  </text>
+  <text x="50" y="75" font-family="'JetBrains Mono', monospace" font-size="10" fill="#64748b">
+    REVIT BIM 3D STRUCTURAL MODEL | MULTI-TIER REINFORCED DIAPHRAGM
+  </text>
+
+  <!-- 3D Wireframe Architectural Terminal -->
+  <g stroke="#00f0ff" fill="none" stroke-width="1.5">
+    <!-- Tunnel Portal Arch 1 (Front) -->
+    <path d="M 120 360 L 120 220 Q 250 120 380 220 L 380 360" stroke-width="3" filter="url(#glowBim)" />
+    <!-- Tunnel Portal Arch 2 (Mid) -->
+    <path d="M 220 340 L 220 200 Q 330 110 440 200 L 440 340" stroke="rgba(0,240,255,0.6)" stroke-dasharray="4,4" />
+    <!-- Tunnel Portal Arch 3 (Back) -->
+    <path d="M 320 320 L 320 180 Q 410 100 500 180 L 500 320" stroke="rgba(0,240,255,0.3)" stroke-dasharray="4,4" />
+
+    <!-- Connecting longitudinal spine lines -->
+    <line x1="120" y1="220" x2="320" y2="180" stroke="rgba(0,240,255,0.4)" />
+    <line x1="250" y1="120" x2="410" y2="100" stroke="rgba(0,240,255,0.7)" />
+    <line x1="380" y1="220" x2="500" y2="180" stroke="rgba(0,240,255,0.4)" />
+
+    <!-- High-Rise Tower Wireframe on Right -->
+    <polygon points="540,360 620,330 620,110 540,140" fill="rgba(10,30,60,0.5)" stroke="#00e5ff" stroke-width="2" />
+    <polygon points="620,330 720,360 720,140 620,110" fill="rgba(6,20,45,0.5)" stroke="#00e5ff" stroke-width="2" />
+    
+    <!-- Floor slabs -->
+    <line x1="540" y1="180" x2="620" y2="150" stroke="rgba(0,240,255,0.4)" />
+    <line x1="620" y1="150" x2="720" y2="180" stroke="rgba(0,240,255,0.4)" />
+    <line x1="540" y1="230" x2="620" y2="200" stroke="rgba(0,240,255,0.4)" />
+    <line x1="620" y1="200" x2="720" y2="230" stroke="rgba(0,240,255,0.4)" />
+    <line x1="540" y1="280" x2="620" y2="250" stroke="rgba(0,240,255,0.4)" />
+    <line x1="620" y1="250" x2="720" y2="280" stroke="rgba(0,240,255,0.4)" />
+
+    <!-- Spire on Tower -->
+    <line x1="620" y1="110" x2="620" y2="60" stroke="#00f0ff" stroke-width="2.5" />
+    <circle cx="620" cy="58" r="3" fill="#ef4444" stroke="#ef4444" />
+  </g>
+
+  <!-- Base Grid Platform -->
+  <g stroke="rgba(0,240,255,0.2)" stroke-width="1">
+    <line x1="50" y1="360" x2="750" y2="360" />
+    <line x1="80" y1="380" x2="720" y2="380" />
+    <line x1="120" y1="400" x2="680" y2="400" />
+  </g>
+
+  <!-- Technical Telemetry Box -->
+  <rect x="50" y="380" width="220" height="40" fill="#030815" stroke="rgba(0,240,255,0.4)" rx="4" />
+  <text x="65" y="398" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00f0ff">LEVEL -2: UNDERGROUND METRO</text>
+  <text x="65" y="412" font-family="'JetBrains Mono', monospace" font-size="8" fill="#8ba2c4">CLASH DETECTION: ZERO TOLERANCE</text>
+</svg>
